@@ -1,0 +1,6 @@
+# Yeh commands ek ek karke PowerShell mein chalao:
+# (Apna GitHub username replace karo "Raj80965" ki jagah)
+
+git remote add origin https://github.com/Raj80965/RAJGURU-Anti-Gravity-Runner.git
+git branch -M main
+git push -u origin main
