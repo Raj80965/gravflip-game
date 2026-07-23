@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head><title>Game Debug Test</title>
+<style>
+body { background: #000; color: #0f0; font-family: monospace; font-size: 14px; padding: 20px; }
+#log { white-space: pre; }
+.err { color: #f00; }
+.ok { color: #0f0; }
+.warn { color: #ff0; }
+canvas { border: 2px solid #0f0; display: block; margin: 10px 0; }
+</style>
+</head>
+<body>
+<h2 style="color:#0ff">RAJGURU Game Debug</h2>
+<div id="log"></div>
+<script>
+const log = document.getElementById('log');
+function out(msg, cls) {
+  const d = document.createElement('div');
+  d.className = cls||'ok';
+  d.textContent = msg;
+  log.appendChild(d);
+}
+
+// Capture all errors
+window.onerror = function(msg, src, line, col, err) {
+  out('ERROR: ' + msg + ' (line ' + line + ')', 'err');
+  return false;
+};
+
+// Test 1: Canvas
+try {
+  const c = document.createElement('canvas');
+  c.width = 400; c.height = 200;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#001133';
+  ctx.fillRect(0,0,400,200);
+  ctx.strokeStyle = '#00ffff';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0,50); ctx.lineTo(400,50); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,150); ctx.lineTo(400,150); ctx.stroke();
+  // Draw cube
+  ctx.strokeRect(60, 115, 35, 35);
+  ctx.fillStyle = '#00ffff';
+  ctx.fillRect(60,115,35,35);
+  document.body.insertBefore(c, log);
+  out('✓ Canvas OK - Cube drawn at floor', 'ok');
+} catch(e) { out('✗ Canvas Error: ' + e, 'err'); }
+
+// Test 2: AudioContext
+try {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (AC) { const ac = new AC(); out('✓ AudioContext OK: ' + ac.state, 'ok'); }
+  else { out('✗ No AudioContext!', 'err'); }
+} catch(e) { out('✗ AudioContext Error: ' + e, 'err'); }
+
+// Test 3: localStorage
+try {
+  localStorage.setItem('_test', '1');
+  localStorage.removeItem('_test');
+  out('✓ localStorage OK', 'ok');
+} catch(e) { out('✗ localStorage Error: ' + e, 'err'); }
+
+// Test 4: Load actual game script
+out('--- Loading game script ---', 'warn');
+const s = document.createElement('script');
+s.src = 'script.js';
+s.onload = function() { out('✓ script.js loaded successfully!', 'ok'); checkGame(); };
+s.onerror = function(e) { out('✗ script.js FAILED to load!', 'err'); };
+document.head.appendChild(s);
+
+function checkGame() {
+  setTimeout(function() {
+    try {
+      out('gameState = ' + (typeof gameState !== 'undefined' ? gameState : 'UNDEFINED'), typeof gameState !== 'undefined' ? 'ok' : 'err');
+      out('player = ' + (typeof player !== 'undefined' ? player : 'null (ok before play)'), 'ok');
+      out('canvas.width = ' + (typeof canvas !== 'undefined' ? canvas.width : 'UNDEFINED'), 'ok');
+      out('floorY = ' + (typeof floorY !== 'undefined' ? floorY : 'UNDEFINED'), 'ok');
+      out('saveData = ' + JSON.stringify(typeof saveData !== 'undefined' ? saveData.settings : 'UNDEFINED'), 'ok');
+      
+      // Try to start game
+      out('--- Calling startGame() ---', 'warn');
+      if (typeof startGame !== 'undefined') {
+        startGame();
+        out('startGame() called OK. gameState = ' + gameState, 'ok');
+        out('player exists = ' + (player !== null && player !== undefined), 'ok');
+      } else {
+        out('✗ startGame is not defined!', 'err');
+      }
+    } catch(e) { out('✗ checkGame error: ' + e.message, 'err'); }
+  }, 500);
+}
+</script>
+</body>
+</html>

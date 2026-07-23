@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RAJGURU - Anti Gravity Runner</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00ffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="RAJGURU">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-layer">
+            
+            <!-- HUD -->
+            <div id="hud" class="hidden">
+                <div class="hud-top">
+                    <div class="hud-stat">
+                        <span class="label">SCORE</span>
+                        <span id="hud-score">0</span>
+                    </div>
+                    <div class="hud-stat">
+                        <span class="label">TIME</span>
+                        <span id="hud-time">00:00</span>
+                    </div>
+                    <div class="hud-stat">
+                        <span class="label">LEVEL</span>
+                        <span id="hud-level">1</span>
+                    </div>
+                    <div class="hud-gravity">
+                        <span class="label">GRAVITY</span>
+                        <div class="gravity-icon" id="hud-grav-icon">⇅</div>
+                    </div>
+                    <button id="btn-pause" class="icon-btn">⏸</button>
+                </div>
+                <div id="tutorial-hint" class="hidden">
+                    <p class="blink">TAP OR PRESS SPACE</p>
+                    <p>TO FLIP GRAVITY AND DODGE!</p>
+                </div>
+                <div id="hud-message"></div>
+                
+                <!-- Achievement Notification -->
+                <div id="achievement-notification">
+                    <div class="ach-icon">🏆</div>
+                    <div class="ach-text">
+                        <h4>ACHIEVEMENT UNLOCKED</h4>
+                        <p id="ach-title">Title Here</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Menu -->
+            <div id="screen-main-menu" class="screen active">
+                <div class="title-container">
+                    <h1 class="glitch" data-text="RAJGURU">RAJGURU</h1>
+                    <p class="subtitle">ANTI GRAVITY RUNNER</p>
+                </div>
+                <div class="menu-buttons">
+                    <button id="btn-play" class="neon-btn primary">PLAY</button>
+                    <button id="btn-instructions" class="neon-btn cyan">INSTRUCTIONS</button>
+                    <button id="btn-settings" class="neon-btn success">SETTINGS</button>
+                    <button id="btn-achievements" class="neon-btn warning">ACHIEVEMENTS</button>
+                    <button id="btn-highscores" class="neon-btn purple">HIGH SCORES</button>
+                </div>
+                <div class="menu-footer">
+                    <span class="star-icon">⭐</span> HIGHSCORE : <span id="menu-highscore">0</span>
+                </div>
+                
+                <!-- 3D Floating Cube for Main Menu -->
+                <div class="cube-container">
+                    <div class="cube">
+                        <div class="face front"></div>
+                        <div class="face back"></div>
+                        <div class="face right"></div>
+                        <div class="face left"></div>
+                        <div class="face top"></div>
+                        <div class="face bottom"></div>
+                        <div class="cube-trail"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over -->
+            <div id="screen-gameover" class="screen">
+                <h2 class="danger-text">GAME OVER</h2>
+                <div class="stats-box danger-box">
+                    <div class="stat-row"><span>SCORE</span> <span id="go-score">0</span></div>
+                    <div class="stat-row"><span>HIGHSCORE</span> <span id="go-highscore">0</span></div>
+                    <div class="stat-row"><span>TIME SURVIVED</span> <span id="go-time">00:00</span></div>
+                    <div class="stat-row"><span>LEVEL REACHED</span> <span id="go-level">1</span></div>
+                </div>
+                <div class="action-buttons">
+                    <button id="btn-restart" class="neon-btn primary">RESTART</button>
+                    <button class="btn-mainmenu neon-btn warning">MAIN MENU</button>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div id="screen-instructions" class="screen">
+                <h2 class="cyan-text">INSTRUCTIONS</h2>
+                <div class="info-box cyan-box">
+                    <div class="keybind">
+                        <span class="key">SPACE</span> <span>SPACE / CLICK - REVERSE GRAVITY</span>
+                    </div>
+                    <div class="keybind">
+                        <span class="key">P</span> <span>-- PAUSE GAME</span>
+                    </div>
+                    <div class="keybind">
+                        <span class="key">R</span> <span>-- RESTART GAME</span>
+                    </div>
+                    <div class="keybind">
+                        <span class="key">ESC</span> <span>-- MAIN MENU</span>
+                    </div>
+                    <p class="highlight-text">COLLECT CRYSTALS AND<br>AVOID OBSTACLES</p>
+                </div>
+                <button class="btn-mainmenu neon-btn blue">BACK</button>
+            </div>
+
+            <!-- Settings -->
+            <div id="screen-settings" class="screen">
+                <h2 class="green-text">SETTINGS</h2>
+                <div class="info-box green-box">
+                    <div class="setting-row">
+                        <span>MUSIC</span>
+                        <label class="switch"><input type="checkbox" id="set-music" checked><span class="slider"></span><span class="state-text">ON</span></label>
+                    </div>
+                    <div class="setting-row">
+                        <span>SOUND</span>
+                        <label class="switch"><input type="checkbox" id="set-sfx" checked><span class="slider"></span><span class="state-text">ON</span></label>
+                    </div>
+                    <div class="setting-row">
+                        <span>DIFFICULTY</span>
+                        <div class="difficulty-selector">
+                            <button id="diff-prev">&lt;</button>
+                            <span id="diff-text" class="green-text">HARD</span>
+                            <button id="diff-next">&gt;</button>
+                        </div>
+                    </div>
+                    <button id="btn-reset-score" class="danger-btn">RESET HIGH SCORE</button>
+                </div>
+                <button class="btn-mainmenu neon-btn blue">BACK</button>
+            </div>
+
+            <!-- High Scores -->
+            <div id="screen-highscores" class="screen">
+                <h2 class="purple-text">HIGH SCORES</h2>
+                <div class="info-box purple-box">
+                    <div class="hs-row"><span>1. RAJGURU</span> <span id="hs-1">0</span></div>
+                    <div class="hs-row"><span>2. PLAYER</span> <span id="hs-2">0</span></div>
+                    <div class="hs-row"><span>3. LEGEND</span> <span id="hs-3">0</span></div>
+                    <div class="hs-row"><span>4. CHAMPION</span> <span id="hs-4">0</span></div>
+                    <div class="hs-row"><span>5. MASTER</span> <span id="hs-5">0</span></div>
+                </div>
+                <button class="btn-mainmenu neon-btn blue">BACK</button>
+            </div>
+
+            <!-- Achievements -->
+            <div id="screen-achievements" class="screen">
+                <h2 class="warning-text" style="color:#ffaa00; text-shadow:0 0 10px #ffaa00;">ACHIEVEMENTS</h2>
+                <div class="info-box warning-box" style="border-color:#ffaa00; box-shadow:0 0 15px rgba(255,170,0,0.3);">
+                    <div class="ach-grid">
+                        <div class="ach-card" id="ach-survivor">
+                            <div class="ach-badge">⏱️</div>
+                            <h5>FIRST SURVIVOR</h5>
+                            <p>Survive 1 Minute</p>
+                        </div>
+                        <div class="ach-card" id="ach-gravity">
+                            <div class="ach-badge">⇅</div>
+                            <h5>GRAVITY MASTER</h5>
+                            <p>Reverse Gravity 100 Times</p>
+                        </div>
+                        <div class="ach-card" id="ach-crystal">
+                            <div class="ach-badge">💎</div>
+                            <h5>CRYSTAL HUNTER</h5>
+                            <p>Collect 500 Crystals</p>
+                        </div>
+                        <div class="ach-card" id="ach-speed">
+                            <div class="ach-badge">⚡</div>
+                            <h5>SPEED DEMON</h5>
+                            <p>Reach Speed 15</p>
+                        </div>
+                        <div class="ach-card" id="ach-score">
+                            <div class="ach-badge">⭐</div>
+                            <h5>10,000 CLUB</h5>
+                            <p>Score 10,000 Points</p>
+                        </div>
+                        <div class="ach-card" id="ach-unstoppable">
+                            <div class="ach-badge">🔥</div>
+                            <h5>UNSTOPPABLE</h5>
+                            <p>Survive 5 Minutes</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-mainmenu neon-btn blue">BACK</button>
+            </div>
+
+            <!-- Credits -->
+            <div id="screen-credits" class="screen">
+                <h2 class="blue-text">CREDITS</h2>
+                <div class="info-box blue-box" style="text-align:center;">
+                    <h3>Developed for</h3>
+                    <p class="cyan-text" style="font-size:1.5rem; margin:10px 0;">RAJ RAJGURU</p>
+                    <p>Advanced Anti-Gravity Engine v3.0</p>
+                </div>
+                <button class="btn-mainmenu neon-btn warning">BACK</button>
+            </div>
+
+            <!-- Pause -->
+            <div id="screen-pause" class="screen">
+                <h2>PAUSED</h2>
+                <button id="btn-resume" class="neon-btn primary">RESUME</button>
+                <button class="btn-mainmenu neon-btn warning">MAIN MENU</button>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+    </script>
+</body>
+</html>
