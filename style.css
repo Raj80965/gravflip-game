@@ -162,9 +162,13 @@ input:checked + .slider:before { transform: translateX(26px); }
 }
 
 /* ── Portrait Mode — show warning, hide game ──────────────────── */
-@media (max-width: 768px) and (orientation: portrait) {
+@media (orientation: portrait) {
     #rotate-warning   { display: flex !important; }
     #game-container   { display: none !important; }
+}
+
+@media (max-width: 600px) {
+    .cube-container { display: none; }
 }
 
 /* 3D Cube Animation */
