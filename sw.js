@@ -1,5 +1,5 @@
 // RAJGURU Anti-Gravity Runner - Service Worker
-const CACHE = 'rajguru-v3';
+const CACHE = 'rajguru-v6';
 const FILES = [
     './',
     './index.html',

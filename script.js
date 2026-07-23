@@ -101,10 +101,27 @@ function resumeAudio() {
 function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    floorY = canvas.height - 100;
-    ceilY = 100;
+    
+    let margin = Math.min(100, canvas.height * 0.15);
+    if (canvas.height < 500) margin = Math.max(40, canvas.height * 0.12);
+    
+    floorY = canvas.height - margin;
+    ceilY = margin;
+    
+    if (typeof player !== 'undefined' && player) {
+        if (player.y > floorY - player.size) { player.y = floorY - player.size; player.vy = 0; player.isGrounded = true; }
+        if (player.y < ceilY) { player.y = ceilY; player.vy = 0; player.isGrounded = true; }
+    }
 }
-window.addEventListener('resize', resize);
+let resizeTimeout;
+window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(resize, 150);
+});
+window.addEventListener('orientationchange', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(resize, 250);
+});
 resize();
 
 // ── Save / Load ───────────────────────────────────────────────────────────────
@@ -486,6 +503,15 @@ document.getElementById('btn-restart').addEventListener('click', startGame);
 document.getElementById('btn-resume').addEventListener('click', ()=>{ gameState='playing'; showScreen('playing'); lastFrameTime=performance.now(); });
 document.getElementById('btn-pause').addEventListener('click', ()=>{ gameState='paused'; showScreen('pause'); });
 document.getElementById('hud-grav-icon').addEventListener('click', ()=>{ if(gameState==='playing') player.flip(); });
+
+let dismissBtn = document.getElementById('btn-dismiss-warning');
+if (dismissBtn) {
+    dismissBtn.addEventListener('click', () => {
+        let warning = document.getElementById('rotate-warning');
+        if (warning) warning.classList.add('dismissed');
+        resize(); // force resize just in case
+    });
+}
 
 document.getElementById('btn-instructions').addEventListener('click', ()=>showScreen('instructions'));
 document.getElementById('btn-settings').addEventListener('click', ()=>showScreen('settings'));
