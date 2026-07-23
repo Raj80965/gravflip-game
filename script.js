@@ -388,6 +388,15 @@ function toggleFullScreen() {
     }
 }
 
+// Enter fullscreen on very first tap anywhere
+const initFullScreen = () => {
+    toggleFullScreen();
+    document.removeEventListener('touchstart', initFullScreen);
+    document.removeEventListener('mousedown', initFullScreen);
+};
+document.addEventListener('touchstart', initFullScreen, {passive: false});
+document.addEventListener('mousedown', initFullScreen);
+
 function startGame() {
     resumeAudio();
     toggleFullScreen();
