@@ -109,13 +109,62 @@ input:checked + .slider:before { transform: translateX(26px); }
 #hud-message { text-align: center; color: #fff; font-size: 1.5rem; letter-spacing: 2px; text-shadow: 0 0 10px #fff; margin-top: 150px; animation: pulse 2s infinite; }
 @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
 
-@media (max-width: 768px) {
-    #screen-main-menu { padding-left: 0; align-items: center; }
-    .menu-buttons { align-items: center; }
-    h1 { font-size: 3rem; }
-    .hud-top { flex-wrap: wrap; gap: 10px; padding: 10px; }
-    .info-box, .stats-box { min-width: 90%; padding: 15px; }
-    #hud-message { font-size: 1rem; }
+/* ── Portrait Mode Warning ─────────────────────────────────────── */
+#rotate-warning {
+    display: none;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #010515; z-index: 9999;
+    flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; text-align: center; gap: 20px;
+}
+#rotate-warning .rotate-icon { font-size: 5rem; animation: rotateAnim 1.5s infinite ease-in-out; }
+@keyframes rotateAnim { 0%,100%{transform:rotate(-90deg);} 50%{transform:rotate(0deg);} }
+#rotate-warning h2 { font-size: 1.4rem; color: #00ffff; text-shadow: 0 0 10px #00ffff; letter-spacing: 3px; }
+#rotate-warning p  { font-size: 0.9rem; color: #aaa; }
+
+/* ── Mobile Tap Button (shown during gameplay) ─────────────────── */
+#mobile-tap-btn {
+    display: none;
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    width: 160px; height: 55px; z-index: 50;
+    background: rgba(0,255,255,0.12); border: 2px solid #00ffff;
+    border-radius: 30px; color: #00ffff; font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+    cursor: pointer; pointer-events: auto;
+    box-shadow: 0 0 15px rgba(0,255,255,0.3);
+    transition: background 0.1s;
+}
+#mobile-tap-btn:active { background: rgba(0,255,255,0.3); transform: translateX(-50%) scale(0.95); }
+
+/* ── Mobile Landscape ─────────────────────────────────────────── */
+@media (max-width: 900px) and (orientation: landscape) {
+    #screen-main-menu { padding-left: 0; align-items: center; flex-direction: row; justify-content: space-evenly; }
+    .title-container  { margin-bottom: 0; }
+    .menu-buttons     { align-items: flex-start; gap: 2px; }
+    h1                { font-size: 2.2rem; letter-spacing: 3px; }
+    .subtitle         { font-size: 0.75rem; letter-spacing: 4px; margin-bottom: 10px; }
+    .neon-btn         { min-width: 180px; padding: 9px 18px; font-size: 0.85rem; margin: 4px; }
+    .menu-footer      { margin-top: 10px; font-size: 0.85rem; }
+    .cube-container   { right: 5%; top: 35%; transform: scale(1); }
+    .hud-top          { padding: 8px 15px; gap: 8px; }
+    .hud-stat span:not(.label) { font-size: 1.1rem; }
+    .hud-stat .label  { font-size: 0.65rem; }
+    .info-box, .stats-box { min-width: 85%; padding: 12px; max-height: 70vh; overflow-y: auto; }
+    h2                { font-size: 1.6rem; margin-bottom: 12px; }
+    #hud-message      { font-size: 1rem; margin-top: 80px; }
+    #tutorial-hint    { top: 80px; font-size: 1rem; }
+    .ach-grid         { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .ach-card         { padding: 8px; }
+    .ach-badge        { font-size: 1.4rem; }
+    #mobile-tap-btn   { display: block; }
+    .action-buttons   { flex-direction: row; gap: 10px; }
+    .action-buttons .neon-btn { min-width: 130px; }
+}
+
+/* ── Portrait Mode — show warning, hide game ──────────────────── */
+@media (max-width: 768px) and (orientation: portrait) {
+    #rotate-warning   { display: flex !important; }
+    #game-container   { display: none !important; }
 }
 
 /* 3D Cube Animation */

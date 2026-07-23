@@ -15,6 +15,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Portrait Mode Warning -->
+    <div id="rotate-warning">
+        <div class="rotate-icon">📱</div>
+        <h2>ROTATE YOUR PHONE</h2>
+        <p>GravFlip is best in landscape mode</p>
+    </div>
+
     <div id="game-container">
         <canvas id="gameCanvas"></canvas>
         <div id="ui-layer">
@@ -218,6 +225,9 @@
                 <button id="btn-resume" class="neon-btn primary">RESUME</button>
                 <button class="btn-mainmenu neon-btn warning">MAIN MENU</button>
             </div>
+
+        <!-- Mobile Tap Button -->
+        <button id="mobile-tap-btn">⇅ FLIP</button>
 
         </div>
     </div>

@@ -366,6 +366,25 @@ function startGame() {
     showScreen('playing');
     dom.hud.classList.remove('hidden');
     spawnTimer=performance.now();
+    let mBtn=document.getElementById('mobile-tap-btn');
+    if(mBtn) mBtn.style.display='';
+}
+
+// Mobile tap button
+let mobileTapBtn = document.getElementById('mobile-tap-btn');
+if(mobileTapBtn){
+    mobileTapBtn.addEventListener('touchstart', e=>{
+        e.preventDefault(); e.stopPropagation();
+        resumeAudio();
+        if(gameState==='playing') player.flip();
+        else if(gameState==='gameover') startGame();
+    }, {passive:false});
+    mobileTapBtn.addEventListener('click', e=>{
+        e.stopPropagation();
+        resumeAudio();
+        if(gameState==='playing') player.flip();
+        else if(gameState==='gameover') startGame();
+    });
 }
 
 // ── Game Loop ─────────────────────────────────────────────────────────────────
