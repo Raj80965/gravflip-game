@@ -376,15 +376,26 @@ function showScreen(id) {
     if(el) el.classList.add('active');
 }
 
+function toggleFullScreen() {
+    let doc = window.document;
+    let docEl = doc.documentElement;
+    let requestFullScreen = docEl.requestFullscreen || docEl.mozRequestFullScreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+    
+    if (!doc.fullscreenElement && !doc.mozFullScreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+        if (requestFullScreen) {
+            requestFullScreen.call(docEl).catch(err => console.log("Fullscreen error:", err));
+        }
+    }
+}
+
 function startGame() {
     resumeAudio();
+    toggleFullScreen();
     initGame();
     gameState='playing';
     showScreen('playing');
     dom.hud.classList.remove('hidden');
     spawnTimer=performance.now();
-    let mBtn=document.getElementById('mobile-tap-btn');
-    if(mBtn) mBtn.style.display='';
 }
 
 // Mobile tap button
